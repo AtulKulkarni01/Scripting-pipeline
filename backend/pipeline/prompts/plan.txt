@@ -1,0 +1,30 @@
+Plan a live class session from this instructor brief. Do not write any script
+content yet — produce only the session plan.
+
+BRIEF
+Topic: {topic}
+Agenda (ordered): {agenda}
+Audience: {beginner}% beginner / {advanced}% advanced
+Duration: {duration} minutes total
+Content vs live-code split: {content}% explanation / {code}% hands-on code
+Already covered in earlier sessions (assumed knowledge — reference via callbacks,
+never re-teach): {topics_covered}
+
+REQUIREMENTS
+1. One segment per agenda item, plus an opening (hook + framing, ~{opening_min} min)
+   and a closing (recap + what's next, ~{closing_min} min).
+2. Segment time_minutes must sum to exactly {duration}.
+3. Give each segment code_minutes — how many of its minutes are live
+   code_walkthrough time (0 = purely conceptual segment). code_minutes across
+   all segments must sum to about {code_target} minutes ({code}% of teaching
+   time). Concentrate code where it teaches best — a few segments with real
+   hands-on time beat a sprinkle everywhere. Opening and closing get
+   code_minutes = 0.
+4. Place checkpoint_count so there is roughly one comprehension check per
+   {checkpoint_every} minutes of class, at conceptual boundaries.
+5. narrative_arc: one paragraph on how the session builds — each segment's goal
+   should advance it. Concepts must be introduced before they are used.
+6. For each segment, callbacks lists which already-covered topics it should
+   reference instead of re-teaching.
+7. Calibrate depth to the audience split: at {beginner}% beginner, foundations get
+   real time; at high advanced shares, assume fluency and go deeper instead.

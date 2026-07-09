@@ -1,0 +1,162 @@
+{
+  "brief": "samples/brief_1_postgres_beginner.json",
+  "generated_at": "2026-07-09T16:13:26",
+  "tier1": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "coverage",
+        "passed": true,
+        "detail": "all 4 agenda items covered"
+      },
+      {
+        "name": "structure",
+        "passed": true,
+        "detail": "kinds=[<SegmentKind.OPENING: 'opening'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.CLOSING: 'closing'>]"
+      },
+      {
+        "name": "timing",
+        "passed": true,
+        "detail": "90 min vs brief 90 (\u00b19)"
+      },
+      {
+        "name": "code_ratio",
+        "passed": true,
+        "detail": "36% code vs brief 40% (\u00b110pp)"
+      },
+      {
+        "name": "checkpoints",
+        "passed": true,
+        "detail": "4 checkpoints, need >= 4"
+      },
+      {
+        "name": "transitions",
+        "passed": true,
+        "detail": "all present"
+      },
+      {
+        "name": "no_reteaching",
+        "passed": true,
+        "detail": "clean"
+      }
+    ]
+  },
+  "tier2": {
+    "judge_reliable": false,
+    "calibration": {
+      "original_mean": 4.833333333333333,
+      "damaged_mean": 4.833333333333333
+    },
+    "scores": {
+      "coverage": 5,
+      "level_fit": 5,
+      "flow": 5,
+      "tone": 4,
+      "accuracy": 5,
+      "pacing": 5,
+      "biggest_weakness": "Tone could be more engaging and lively to better capture attention; currently competent but somewhat flat in places."
+    },
+    "mean": 4.83
+  },
+  "tier2b_adaptivity": {
+    "judge_identified_beginner": false,
+    "judge_verdict": "tie",
+    "diff": {
+      "vocabulary": "Script ONE uses simpler, more conversational language and analogies (e.g., comparing a table scan to flipping through a phonebook), and avoids jargon. Script TWO uses more technical terms (e.g., 'sequential scan', 'query planner', 'hash scan'), and references concepts like JOINs and query planning, assuming familiarity with database internals.",
+      "assumed_knowledge": "Script ONE assumes the audience is new to databases and SQL, recapping basic SELECT/WHERE usage and explaining foundational concepts from scratch. Script TWO assumes the audience already knows SQL basics, understands what JOINs are, and is familiar with the idea of query planning and performance tuning.",
+      "code_depth": "Script ONE keeps code examples simple and focused on single-table queries, with step-by-step walkthroughs and explanations of each part. Script TWO references more complex scenarios, such as multi-table JOINs and the behavior of the query planner, and expects the audience to follow more advanced SQL and performance concepts.",
+      "pacing": "Script ONE moves slowly, reiterating key points, using analogies, and checking for understanding with interactive questions. Script TWO moves faster, covers more ground per segment, and expects the audience to keep up with less repetition and more dense information delivery."
+    }
+  },
+  "tier3_golden": {
+    "available": true,
+    "golden_topic": "Queuing Services in AWS",
+    "golden_rating": 5.0,
+    "generated_mistaken_for_human": false,
+    "verdict": "tie"
+  },
+  "pipeline_quality_report": {
+    "checks": [
+      {
+        "name": "coverage",
+        "passed": true,
+        "detail": "all 4 agenda items covered"
+      },
+      {
+        "name": "structure",
+        "passed": true,
+        "detail": "kinds=[<SegmentKind.OPENING: 'opening'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.CLOSING: 'closing'>]"
+      },
+      {
+        "name": "timing",
+        "passed": true,
+        "detail": "90 min vs brief 90 (\u00b19)"
+      },
+      {
+        "name": "code_ratio",
+        "passed": true,
+        "detail": "36% code vs brief 40% (\u00b110pp)"
+      },
+      {
+        "name": "checkpoints",
+        "passed": true,
+        "detail": "4 checkpoints, need >= 4"
+      },
+      {
+        "name": "transitions",
+        "passed": true,
+        "detail": "all present"
+      },
+      {
+        "name": "no_reteaching",
+        "passed": true,
+        "detail": "clean"
+      }
+    ],
+    "code_blocks_changed": 0,
+    "defects_found": 6,
+    "actions": [
+      {
+        "segment_position": 2,
+        "defect": "The explanation \"If you drop the index, your data is still perfectly safe\" is slightly misleading for beginners. While it's true that dropping an index does not delete table data, the phrase \"perfectly safe\" may overstate the case, as dropping a primary key index (which is a special index) can have more serious consequences, and indexes can enforce constraints.",
+        "action": "annotated",
+        "detail": ""
+      },
+      {
+        "segment_position": 2,
+        "defect": "The phrase \"non-sorted data\" is vague and may confuse beginners, as all data in a B-tree index is sorted by definition. The inefficiency is about the query pattern, not the data's sortedness.",
+        "action": "annotated",
+        "detail": ""
+      },
+      {
+        "segment_position": 2,
+        "defect": "The checkpoint question includes a query with LOWER(email), but the script does not explain that functions on indexed columns (like LOWER) prevent the index from being used unless a functional index exists. This may confuse attentive students.",
+        "action": "annotated",
+        "detail": ""
+      },
+      {
+        "segment_position": 4,
+        "defect": "The analogy \"paying rent on an empty apartment\" is decorative and may be unclear to some students, especially non-native speakers. It could be replaced with a more direct explanation.",
+        "action": "annotated",
+        "detail": ""
+      },
+      {
+        "segment_position": 4,
+        "defect": "The script mentions `pg_stat_user_indexes` as a way to spot unused indexes, but does not show how to use it or give an example, which may leave beginners unsure how to proceed.",
+        "action": "annotated",
+        "detail": ""
+      },
+      {
+        "segment_position": 5,
+        "defect": "The phrase \"extension tools like pg_stat_user_indexes\" is inaccurate. `pg_stat_user_indexes` is a built-in system view, not an extension or tool. This could mislead students about its availability.",
+        "action": "annotated",
+        "detail": ""
+      }
+    ],
+    "verdict": "needs_attention"
+  },
+  "gate": {
+    "ready_for_instructor": false,
+    "rule": "tier1 pass AND judge reliable AND mean >= 4.0 AND min dimension >= 3.0"
+  }
+}

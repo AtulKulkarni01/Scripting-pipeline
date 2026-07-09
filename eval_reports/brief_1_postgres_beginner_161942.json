@@ -1,0 +1,144 @@
+{
+  "brief": "samples/brief_1_postgres_beginner.json",
+  "generated_at": "2026-07-09T16:19:42",
+  "tier1": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "coverage",
+        "passed": true,
+        "detail": "all 4 agenda items covered"
+      },
+      {
+        "name": "structure",
+        "passed": true,
+        "detail": "kinds=[<SegmentKind.OPENING: 'opening'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.CLOSING: 'closing'>]"
+      },
+      {
+        "name": "timing",
+        "passed": true,
+        "detail": "90 min vs brief 90 (\u00b19)"
+      },
+      {
+        "name": "code_ratio",
+        "passed": true,
+        "detail": "48% code vs brief 40% (\u00b110pp)"
+      },
+      {
+        "name": "checkpoints",
+        "passed": true,
+        "detail": "4 checkpoints, need >= 4"
+      },
+      {
+        "name": "transitions",
+        "passed": true,
+        "detail": "all present"
+      },
+      {
+        "name": "no_reteaching",
+        "passed": true,
+        "detail": "clean"
+      }
+    ]
+  },
+  "tier2": {
+    "judge_reliable": true,
+    "calibration": {
+      "original_mean": 5.0,
+      "damaged_mean": 4.666666666666667
+    },
+    "scores": {
+      "coverage": 5,
+      "level_fit": 5,
+      "flow": 5,
+      "tone": 5,
+      "accuracy": 5,
+      "pacing": 5,
+      "biggest_weakness": "The script is highly competent and well-structured, but if forced to name a weakness, the only minor point is that some advanced details (e.g., nuances of composite index ordering or index-only scans) are mentioned but not deeply explored, which is appropriate for the audience and time. Overall, this is an exemplary teaching script."
+    },
+    "mean": 5.0
+  },
+  "tier2b_adaptivity": {
+    "judge_identified_beginner": false,
+    "judge_verdict": "tie",
+    "diff": {
+      "vocabulary": "Script ONE uses simpler, more conversational language and analogies (e.g., 'giant, unsorted pile of library books', 'booster rocket'), and explicitly defines terms like 'sequential scan' and 'index.' Script TWO uses more technical language and references (e.g., 'hashmap', 'physical storage', 'table of contents'), and assumes familiarity with terms like 'sequential scan' and 'JOINs' without much explanation.",
+      "assumed_knowledge": "Script ONE assumes the audience knows basic SQL (SELECT, WHERE, JOIN) but little about database internals or performance. It explains concepts from the ground up, including common misconceptions. Script TWO assumes the audience is already comfortable with SQL and has some experience with production databases, referencing things like 'hashmap', 'physical storage', and 'server CPU' without explanation.",
+      "code_depth": "Script ONE uses very basic SQL examples and focuses on conceptual understanding, with minimal code complexity. Script TWO uses similar SQL examples but references more advanced concepts (e.g., 'hashmap', 'physical storage', 'table file'), and hints at deeper technical details that would be familiar to an advanced audience.",
+      "pacing": "Script ONE is slower and more deliberate, breaking down concepts step by step, using analogies, and checking for understanding. Script TWO moves faster, assumes the audience can follow more quickly, and spends less time on foundational explanations, moving toward deeper insights sooner."
+    }
+  },
+  "tier3_golden": {
+    "available": true,
+    "golden_topic": "Queuing Services in AWS",
+    "golden_rating": 5.0,
+    "generated_mistaken_for_human": true,
+    "verdict": "A"
+  },
+  "pipeline_quality_report": {
+    "checks": [
+      {
+        "name": "coverage",
+        "passed": true,
+        "detail": "all 4 agenda items covered"
+      },
+      {
+        "name": "structure",
+        "passed": true,
+        "detail": "kinds=[<SegmentKind.OPENING: 'opening'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.CLOSING: 'closing'>]"
+      },
+      {
+        "name": "timing",
+        "passed": true,
+        "detail": "90 min vs brief 90 (\u00b19)"
+      },
+      {
+        "name": "code_ratio",
+        "passed": true,
+        "detail": "48% code vs brief 40% (\u00b110pp)"
+      },
+      {
+        "name": "checkpoints",
+        "passed": true,
+        "detail": "4 checkpoints, need >= 4"
+      },
+      {
+        "name": "transitions",
+        "passed": true,
+        "detail": "all present"
+      },
+      {
+        "name": "no_reteaching",
+        "passed": true,
+        "detail": "clean"
+      }
+    ],
+    "code_blocks_changed": 0,
+    "defects_found": 3,
+    "actions": [
+      {
+        "segment_position": 2,
+        "defect": "The script mentions that the order of columns in a composite index can matter, but then defers explanation to 'later' without any follow-up in this session. For beginners, this could be confusing or leave an unresolved question, especially since composite indexes are created and queried in this segment.",
+        "action": "annotated",
+        "detail": ""
+      },
+      {
+        "segment_position": 4,
+        "defect": "The script assumes that timing the insertion of 50,000 rows will always show a noticeable difference, but then hedges: 'If timing is close (sometimes happens in small VMs), explain that as tables grow and writes go up, the extra cost scales dramatically.' This could confuse instructors or students if the demo doesn't work as expected.",
+        "action": "annotated",
+        "detail": ""
+      },
+      {
+        "segment_position": 4,
+        "defect": "The phrase 'most of the time, zero means waste' is an overgeneralization and could mislead beginners into dropping indexes that are important for rare but essential queries. This is especially risky for a beginner audience.",
+        "action": "annotated",
+        "detail": ""
+      }
+    ],
+    "verdict": "needs_attention"
+  },
+  "gate": {
+    "ready_for_instructor": true,
+    "rule": "tier1 pass AND judge reliable AND mean >= 4.0 AND min dimension >= 3.0"
+  }
+}

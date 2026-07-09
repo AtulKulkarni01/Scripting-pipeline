@@ -1,0 +1,144 @@
+{
+  "brief": "samples/brief_1_postgres_beginner.json",
+  "generated_at": "2026-07-09T16:12:28",
+  "tier1": {
+    "passed": false,
+    "checks": [
+      {
+        "name": "coverage",
+        "passed": true,
+        "detail": "all 4 agenda items covered"
+      },
+      {
+        "name": "structure",
+        "passed": true,
+        "detail": "kinds=[<SegmentKind.OPENING: 'opening'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.CLOSING: 'closing'>]"
+      },
+      {
+        "name": "timing",
+        "passed": true,
+        "detail": "90 min vs brief 90 (\u00b19)"
+      },
+      {
+        "name": "code_ratio",
+        "passed": false,
+        "detail": "30% code vs brief 40% (\u00b110pp)"
+      },
+      {
+        "name": "checkpoints",
+        "passed": true,
+        "detail": "4 checkpoints, need >= 4"
+      },
+      {
+        "name": "transitions",
+        "passed": true,
+        "detail": "all present"
+      },
+      {
+        "name": "no_reteaching",
+        "passed": true,
+        "detail": "clean"
+      }
+    ]
+  },
+  "tier2": {
+    "judge_reliable": false,
+    "calibration": {
+      "original_mean": 5.0,
+      "damaged_mean": 5.0
+    },
+    "scores": {
+      "coverage": 5,
+      "level_fit": 5,
+      "flow": 5,
+      "tone": 5,
+      "accuracy": 5,
+      "pacing": 5,
+      "biggest_weakness": "None significant; the script is comprehensive, well-paced, and well-tailored to the mixed audience."
+    },
+    "mean": 5.0
+  },
+  "tier2b_adaptivity": {
+    "judge_identified_beginner": false,
+    "judge_verdict": "tie",
+    "diff": {
+      "vocabulary": "Script ONE uses simpler, more conversational language and analogies (e.g., 'giant bookshelf', 'flip through every single book'), and avoids technical jargon. Script TWO uses more precise and technical terms (e.g., 'full table scan', 'branching structure', 'O(log n)'), and references advanced concepts like 'query plans' and 're-balancing'.",
+      "assumed_knowledge": "ONE assumes little to no prior knowledge of databases or indexing; it explains basic concepts like WHERE clauses and sequential scans from scratch. TWO assumes the audience is already familiar with SQL, basic database operations, and even some performance concepts, and quickly moves to deeper mechanics and trade-offs.",
+      "code_depth": "ONE introduces code gently, with simple SQL examples and walkthroughs, focusing on the effect of scale and the basics of indexing. TWO delays code, focusing first on building a mental model and discussing internal data structures and performance characteristics, and hints at more advanced code or configuration to come.",
+      "pacing": "ONE proceeds slowly, with repeated explanations, analogies, and checkpoints to ensure understanding at each step. TWO moves faster, covers more ground per segment, and expects the audience to keep up with more complex ideas and less repetition."
+    }
+  },
+  "tier3_golden": {
+    "available": true,
+    "golden_topic": "Queuing Services in AWS",
+    "golden_rating": 5.0,
+    "generated_mistaken_for_human": true,
+    "verdict": "A"
+  },
+  "pipeline_quality_report": {
+    "checks": [
+      {
+        "name": "coverage",
+        "passed": true,
+        "detail": "all 4 agenda items covered"
+      },
+      {
+        "name": "structure",
+        "passed": true,
+        "detail": "kinds=[<SegmentKind.OPENING: 'opening'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.CLOSING: 'closing'>]"
+      },
+      {
+        "name": "timing",
+        "passed": true,
+        "detail": "90 min vs brief 90 (\u00b19)"
+      },
+      {
+        "name": "code_ratio",
+        "passed": false,
+        "detail": "30% code vs brief 40% (\u00b110pp)"
+      },
+      {
+        "name": "checkpoints",
+        "passed": true,
+        "detail": "4 checkpoints, need >= 4"
+      },
+      {
+        "name": "transitions",
+        "passed": true,
+        "detail": "all present"
+      },
+      {
+        "name": "no_reteaching",
+        "passed": true,
+        "detail": "clean"
+      }
+    ],
+    "code_blocks_changed": 0,
+    "defects_found": 3,
+    "actions": [
+      {
+        "segment_position": 2,
+        "defect": "The explanation about B-tree indexes and pattern searches is a bit abrupt and could confuse beginners, as it introduces the concept of multi-column indexes and wildcard patterns without prior context or examples.",
+        "action": "annotated",
+        "detail": ""
+      },
+      {
+        "segment_position": 3,
+        "defect": "'Index Only Scan' is mentioned as an 'edge case' and promised to be revisited, but it is not actually explained or revisited later in the script.",
+        "action": "annotated",
+        "detail": ""
+      },
+      {
+        "segment_position": 4,
+        "defect": "The mention of `pg_stat_user_indexes` and monitoring index usage is abrupt and may be unclear to beginners, as it is not contextualized or explained.",
+        "action": "annotated",
+        "detail": ""
+      }
+    ],
+    "verdict": "needs_attention"
+  },
+  "gate": {
+    "ready_for_instructor": false,
+    "rule": "tier1 pass AND judge reliable AND mean >= 4.0 AND min dimension >= 3.0"
+  }
+}

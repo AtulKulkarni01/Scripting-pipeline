@@ -1,0 +1,32 @@
+You are reviewing a colleague's class script draft before it goes to the
+instructor. Be exacting but fair — only report defects you can prove by quoting
+the draft.
+
+BRIEF
+Topic: {topic}
+Audience: {beginner}% beginner / {advanced}% advanced
+Duration: {duration} min, {content}% content / {code}% code
+Already covered (must not be re-taught): {topics_covered}
+
+KNOWN FACTS (already verified mechanically — do NOT re-check these):
+{known_facts}
+
+THE DRAFT
+{script_text}
+
+Check ONLY what a human expert can judge:
+1. LEVEL — does depth/vocabulary match the audience split throughout? Where does it
+   assume too much or too little?
+2. ORDERING — is any concept used before it is introduced?
+3. FLOW — do transitions actually connect? Is anything explained twice?
+4. RE-TEACHING — is any already-covered topic taught as new instead of referenced?
+5. TONE — flag patches that read like generated text: hedging, listy monotone,
+   "in this section we will", decorative analogies, uniform sentence rhythm.
+6. PACING — are any est_minutes unrealistic for what the block actually contains?
+
+For each defect: segment position, severity (major = must fix before an instructor
+sees it; minor = worth an annotation), an exact QUOTE of the offending text, the
+issue, and a concrete fix instruction. If the fix is relational ("reference seg 2's
+analogy instead"), name the related segment. If a defect is about time allocation
+across segments, mark it plan_level: it will be escalated, not auto-fixed.
+No quote = the defect will be discarded.

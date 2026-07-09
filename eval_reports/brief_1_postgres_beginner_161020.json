@@ -1,0 +1,162 @@
+{
+  "brief": "samples/brief_1_postgres_beginner.json",
+  "generated_at": "2026-07-09T16:10:20",
+  "tier1": {
+    "passed": false,
+    "checks": [
+      {
+        "name": "coverage",
+        "passed": true,
+        "detail": "all 4 agenda items covered"
+      },
+      {
+        "name": "structure",
+        "passed": true,
+        "detail": "kinds=[<SegmentKind.OPENING: 'opening'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.CLOSING: 'closing'>]"
+      },
+      {
+        "name": "timing",
+        "passed": true,
+        "detail": "90 min vs brief 90 (\u00b19)"
+      },
+      {
+        "name": "code_ratio",
+        "passed": false,
+        "detail": "22% code vs brief 40% (\u00b110pp)"
+      },
+      {
+        "name": "checkpoints",
+        "passed": true,
+        "detail": "4 checkpoints, need >= 4"
+      },
+      {
+        "name": "transitions",
+        "passed": true,
+        "detail": "all present"
+      },
+      {
+        "name": "no_reteaching",
+        "passed": true,
+        "detail": "clean"
+      }
+    ]
+  },
+  "tier2": {
+    "judge_reliable": false,
+    "calibration": {
+      "original_mean": 5.0,
+      "damaged_mean": 5.0
+    },
+    "scores": {
+      "coverage": 5,
+      "level_fit": 5,
+      "flow": 5,
+      "tone": 5,
+      "accuracy": 5,
+      "pacing": 4,
+      "biggest_weakness": "Pacing is slightly optimistic for some segments, especially the 25-minute deep dives which may be dense for beginners."
+    },
+    "mean": 4.83
+  },
+  "tier2b_adaptivity": {
+    "judge_identified_beginner": false,
+    "judge_verdict": "tie",
+    "diff": {
+      "vocabulary": "Script ONE uses simpler, more conversational language and analogies (e.g., 'flipping through every page of a phone book'), and avoids jargon. Script TWO uses more technical terms (e.g., 'lookup table', 'physical row order', 'joins'), and references concepts like 'EXPLAIN plans' and 'trade-offs' that assume familiarity with database internals.",
+      "assumed_knowledge": "Script ONE assumes little to no prior knowledge of databases or PostgreSQL. It explains basic concepts like sequential scans and indexes from the ground up, and clarifies common misconceptions. Script TWO assumes the audience has some experience with SQL and databases, referencing things like EXPLAIN plans, joins, and performance tuning without detailed explanation.",
+      "code_depth": "Script ONE uses very basic SQL examples (simple SELECT with WHERE) and focuses on conceptual understanding. Script TWO references more complex scenarios (joins, physical row order, EXPLAIN plans), and hints at deeper mechanics (e.g., how data is stored, the impact of ORDER BY), expecting the audience to follow.",
+      "pacing": "Script ONE moves slowly, repeating and reinforcing key points, and uses checkpoints to ensure understanding. Script TWO covers more ground in each segment, introduces advanced caveats earlier, and spends less time reiterating basics, moving quickly to deeper analysis and practical implications."
+    }
+  },
+  "tier3_golden": {
+    "available": true,
+    "golden_topic": "Queuing Services in AWS",
+    "golden_rating": 5.0,
+    "generated_mistaken_for_human": true,
+    "verdict": "A"
+  },
+  "pipeline_quality_report": {
+    "checks": [
+      {
+        "name": "coverage",
+        "passed": true,
+        "detail": "all 4 agenda items covered"
+      },
+      {
+        "name": "structure",
+        "passed": true,
+        "detail": "kinds=[<SegmentKind.OPENING: 'opening'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.CLOSING: 'closing'>]"
+      },
+      {
+        "name": "timing",
+        "passed": true,
+        "detail": "90 min vs brief 90 (\u00b19)"
+      },
+      {
+        "name": "code_ratio",
+        "passed": false,
+        "detail": "22% code vs brief 40% (\u00b110pp)"
+      },
+      {
+        "name": "checkpoints",
+        "passed": true,
+        "detail": "4 checkpoints, need >= 4"
+      },
+      {
+        "name": "transitions",
+        "passed": true,
+        "detail": "all present"
+      },
+      {
+        "name": "no_reteaching",
+        "passed": true,
+        "detail": "clean"
+      }
+    ],
+    "code_blocks_changed": 0,
+    "defects_found": 6,
+    "actions": [
+      {
+        "segment_position": 2,
+        "defect": "The explanation of B-tree search as 'not by halves (like binary search)' is a bit misleading for beginners. It may confuse students who are familiar with binary search, as B-trees generalize binary search trees, and the branching factor is higher, but the principle is similar.",
+        "action": "annotated",
+        "detail": ""
+      },
+      {
+        "segment_position": 2,
+        "defect": "The script mentions 'overhead' of index maintenance but defers explanation to 'later.' For beginners, this may leave them confused until segment 4, which is a long gap (over 30 minutes) before the cost is explained.",
+        "action": "annotated",
+        "detail": ""
+      },
+      {
+        "segment_position": 4,
+        "defect": "The phrase 'make query planners more confused' is vague and anthropomorphizes the planner in a way that could mislead beginners about how query planning works.",
+        "action": "annotated",
+        "detail": ""
+      },
+      {
+        "segment_position": 5,
+        "defect": "The closing segment introduces advanced index types (hash, GIN) and partial indexes without any prior mention or context. For a mostly-beginner audience, this could be overwhelming or distracting at the end of the class.",
+        "action": "annotated",
+        "detail": ""
+      },
+      {
+        "segment_position": 2,
+        "defect": "The analogy here is slightly misleading: in a B-tree, nodes can have multiple keys and multiple children, not just a simple left/right as in a binary tree. The 'go right/go left' phrasing may reinforce a binary tree mental model, which is not accurate for B-trees.",
+        "action": "annotated",
+        "detail": ""
+      },
+      {
+        "segment_position": 2,
+        "defect": "The statement 'usually under 5-6 steps' is true for large B-trees, but could benefit from a brief clarification that this is due to the high branching factor and is not a fixed number.",
+        "action": "annotated",
+        "detail": ""
+      }
+    ],
+    "verdict": "needs_attention"
+  },
+  "gate": {
+    "ready_for_instructor": false,
+    "rule": "tier1 pass AND judge reliable AND mean >= 4.0 AND min dimension >= 3.0"
+  }
+}

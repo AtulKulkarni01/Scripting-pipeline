@@ -1,0 +1,13 @@
+{
+  "topic": "Caching strategies in system design",
+  "agenda": [
+    "Why caching: latency and load",
+    "Cache-aside vs write-through vs write-back",
+    "Cache invalidation and TTLs",
+    "Thundering herd and how to prevent it"
+  ],
+  "audience_split": {"beginner": 50, "advanced": 50},
+  "duration_minutes": 60,
+  "content_code_ratio": {"content": 80, "code": 20},
+  "topics_covered": ["HTTP request lifecycle", "Load balancers", "Latency vs throughput"]
+}

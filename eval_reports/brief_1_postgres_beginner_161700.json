@@ -1,0 +1,150 @@
+{
+  "brief": "samples/brief_1_postgres_beginner.json",
+  "generated_at": "2026-07-09T16:17:00",
+  "tier1": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "coverage",
+        "passed": true,
+        "detail": "all 4 agenda items covered"
+      },
+      {
+        "name": "structure",
+        "passed": true,
+        "detail": "kinds=[<SegmentKind.OPENING: 'opening'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.CLOSING: 'closing'>]"
+      },
+      {
+        "name": "timing",
+        "passed": true,
+        "detail": "90 min vs brief 90 (\u00b19)"
+      },
+      {
+        "name": "code_ratio",
+        "passed": true,
+        "detail": "35% code vs brief 40% (\u00b110pp)"
+      },
+      {
+        "name": "checkpoints",
+        "passed": true,
+        "detail": "4 checkpoints, need >= 4"
+      },
+      {
+        "name": "transitions",
+        "passed": true,
+        "detail": "all present"
+      },
+      {
+        "name": "no_reteaching",
+        "passed": true,
+        "detail": "clean"
+      }
+    ]
+  },
+  "tier2": {
+    "judge_reliable": true,
+    "calibration": {
+      "original_mean": 5.0,
+      "damaged_mean": 4.666666666666667
+    },
+    "scores": {
+      "coverage": 5,
+      "level_fit": 5,
+      "flow": 5,
+      "tone": 5,
+      "accuracy": 5,
+      "pacing": 5,
+      "biggest_weakness": "The script is highly polished and well-structured, but the only minor weakness is that the advanced audience (20%) receives only brief asides; a few more explicit advanced callouts or optional exercises could further engage them. However, this is a minor point given the audience split and overall clarity."
+    },
+    "mean": 5.0
+  },
+  "tier2b_adaptivity": {
+    "judge_identified_beginner": false,
+    "judge_verdict": "tie",
+    "diff": {
+      "vocabulary": "Script ONE uses simpler, more conversational language and analogies (e.g., comparing a table to an Excel sheet or a phone book), and avoids technical jargon. Script TWO uses more technical terms (e.g., 'fan-out', 'rebalance', 'sequential scan', 'binary search') and assumes familiarity with concepts like 'production app' and 'edge case'.",
+      "assumed_knowledge": "Script ONE assumes the audience knows basic SQL (SELECT, WHERE) but little about database internals or performance. It explains concepts like sequential scans and indexes from first principles. Script TWO assumes the audience is already comfortable with SQL and has some experience with performance issues in production databases, referencing advanced concepts without detailed explanation.",
+      "code_depth": "Script ONE mentions SQL queries in passing and focuses on conceptual understanding, with little to no code walkthrough. Script TWO includes explicit code walkthroughs (e.g., creating an index, running EXPLAIN), expects the audience to follow along, and discusses what happens under the hood when code is executed.",
+      "pacing": "Script ONE is slower-paced, spending more time on analogies, stories, and step-by-step explanations to build intuition. Script TWO moves faster, quickly introducing the problem, jumping into code, and layering in technical details, expecting the audience to keep up with less scaffolding."
+    }
+  },
+  "tier3_golden": {
+    "available": true,
+    "golden_topic": "Queuing Services in AWS",
+    "golden_rating": 5.0,
+    "generated_mistaken_for_human": true,
+    "verdict": "A"
+  },
+  "pipeline_quality_report": {
+    "checks": [
+      {
+        "name": "coverage",
+        "passed": true,
+        "detail": "all 4 agenda items covered"
+      },
+      {
+        "name": "structure",
+        "passed": true,
+        "detail": "kinds=[<SegmentKind.OPENING: 'opening'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.CLOSING: 'closing'>]"
+      },
+      {
+        "name": "timing",
+        "passed": true,
+        "detail": "90 min vs brief 90 (\u00b19)"
+      },
+      {
+        "name": "code_ratio",
+        "passed": true,
+        "detail": "35% code vs brief 40% (\u00b110pp)"
+      },
+      {
+        "name": "checkpoints",
+        "passed": true,
+        "detail": "4 checkpoints, need >= 4"
+      },
+      {
+        "name": "transitions",
+        "passed": true,
+        "detail": "all present"
+      },
+      {
+        "name": "no_reteaching",
+        "passed": true,
+        "detail": "clean"
+      }
+    ],
+    "code_blocks_changed": 0,
+    "defects_found": 4,
+    "actions": [
+      {
+        "segment_position": 2,
+        "defect": "The explanation of 'index' as a 'map' is helpful, but the phrase 'even if the table is a total mess underneath' could confuse beginners, as it is not clear what 'a total mess' means in the context of a database table.",
+        "action": "annotated",
+        "detail": ""
+      },
+      {
+        "segment_position": 2,
+        "defect": "The explanation of why B-trees are used is accurate, but the phrase 'worst-case performance is always good' is vague and could be misleading for beginners.",
+        "action": "annotated",
+        "detail": ""
+      },
+      {
+        "segment_position": 3,
+        "defect": "The script promises to show a trick to force index usage, but no such trick is demonstrated or explained in this segment or later. This could leave attentive students confused or expecting a missing piece of content.",
+        "action": "annotated",
+        "detail": ""
+      },
+      {
+        "segment_position": 4,
+        "defect": "The phrase 'pathological indexing' is jargon that may not be clear to beginners or even some advanced users.",
+        "action": "annotated",
+        "detail": ""
+      }
+    ],
+    "verdict": "needs_attention"
+  },
+  "gate": {
+    "ready_for_instructor": true,
+    "rule": "tier1 pass AND judge reliable AND mean >= 4.0 AND min dimension >= 3.0"
+  }
+}

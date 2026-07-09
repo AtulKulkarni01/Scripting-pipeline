@@ -1,0 +1,51 @@
+Write ONE segment of the class script. The rest of the script exists or will
+exist — you are writing only this segment, inside the session plan below.
+
+BRIEF
+Topic: {topic}
+Audience: {beginner}% beginner / {advanced}% advanced
+Already covered (callbacks only, never re-teach): {topics_covered}
+
+AUDIENCE CALIBRATION — make the split VISIBLE in the writing:
+- At >=60% beginner: define every term on first use, one idea per beat, analogies
+  from everyday life, code kept short with each line narrated, anticipate "why do
+  we even need this?".
+- At >=60% advanced: assume working fluency (skip definitions of standard terms),
+  go straight to mechanics/internals and edge cases, code can be realistic and
+  multi-step, compare against alternatives and discuss trade-offs.
+- Near 50/50: teach the core plainly, then add clearly-marked depth asides
+  ("for those who've seen this before...").
+
+SESSION PLAN (for context — narrative arc: {narrative_arc})
+{plan_summary}
+
+YOUR SEGMENT
+Kind: {kind}
+Agenda item: {agenda_item}
+Goal: {goal}
+Time budget: {time_minutes} minutes — the est_minutes of your blocks must sum to this.
+Live-code budget: exactly {code_minutes} of those minutes as code_walkthrough blocks
+(±1 min). If 0: this segment must contain NO code_walkthrough blocks.
+Checkpoints to include: {checkpoint_count} (MCQ format)
+Callbacks to make: {callbacks}
+Previous segment ended with: {prev_summary}
+
+BLOCK RULES
+- blocks is an ordered list; types: narration, code_walkthrough, checkpoint, transition.
+- narration: what you say and do — spoken register, concrete examples, misconceptions
+  named before they're asked. Estimate est_minutes as DELIVERY time, not reading time.
+- code_walkthrough (only if the live-code budget is > 0): fenced code plus delivery
+  notes — what to type, run, and point at, and what the class will see happen. Code
+  across the script runs as one cumulative session: only reference tables/variables
+  created earlier. Your code_walkthrough est_minutes must total the live-code budget
+  above — narration sets it up and debriefs it, but never crowds it out or pads it.
+- checkpoint: an MCQ — put the question in content, options in choices, prefix the
+  correct one with "[x] ". Wrong options must encode real misconceptions. ~1 minute.
+- transition: 1-2 sentences that hand off to the next segment's topic. Every
+  segment MUST end with exactly one transition block — except the closing, which
+  must not have one.
+- rationale: 2-3 sentences TO THE REVIEWING INSTRUCTOR — why this depth, why this
+  example, for this audience split. Not a summary.
+
+{feedback_section}
+{exemplar_section}

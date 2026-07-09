@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+node_modules/
+dist/
+# raw corpus contains instructor names/emails — derived, anonymized JSON only
+cue_card_data.xlsx
+
+# local tooling
+.claude/
+# contains raw transcript data with leaked instructor credentials
+backend/corpus/data/golden.json

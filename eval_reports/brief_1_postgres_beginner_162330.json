@@ -1,0 +1,150 @@
+{
+  "brief": "samples/brief_1_postgres_beginner.json",
+  "generated_at": "2026-07-09T16:23:30",
+  "tier1": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "coverage",
+        "passed": true,
+        "detail": "all 4 agenda items covered"
+      },
+      {
+        "name": "structure",
+        "passed": true,
+        "detail": "kinds=[<SegmentKind.OPENING: 'opening'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.CLOSING: 'closing'>]"
+      },
+      {
+        "name": "timing",
+        "passed": true,
+        "detail": "90 min vs brief 90 (\u00b19)"
+      },
+      {
+        "name": "code_ratio",
+        "passed": true,
+        "detail": "37% code vs brief 40% (\u00b110pp)"
+      },
+      {
+        "name": "checkpoints",
+        "passed": true,
+        "detail": "4 checkpoints, need >= 4"
+      },
+      {
+        "name": "transitions",
+        "passed": true,
+        "detail": "all present"
+      },
+      {
+        "name": "no_reteaching",
+        "passed": true,
+        "detail": "clean"
+      }
+    ]
+  },
+  "tier2": {
+    "judge_reliable": false,
+    "calibration": {
+      "original_mean": 5.0,
+      "damaged_mean": 5.0
+    },
+    "scores": {
+      "coverage": 5,
+      "level_fit": 5,
+      "flow": 5,
+      "tone": 5,
+      "accuracy": 5,
+      "pacing": 5,
+      "biggest_weakness": "The script is exceptionally strong across all dimensions. If forced to nitpick, the only minor weakness is that the advanced audience (20%) might desire a slightly deeper dive into non-B-tree index types or more real-world pathological cases, but this is acknowledged in the closing and fits the stated audience split. All checkpoints, transitions, and callbacks are present and well-placed."
+    },
+    "mean": 5.0
+  },
+  "tier2b_adaptivity": {
+    "judge_identified_beginner": true,
+    "judge_verdict": "A",
+    "diff": {
+      "vocabulary": "Script ONE uses simpler, more conversational language and analogies (e.g., 'sticky notes', 'pile of unsorted papers', 'grab a chai'), while Script TWO uses more technical terms and direct references to database internals (e.g., 'data pages', 'I/O and memory bandwidth', 'EXPLAIN ANALYZE').",
+      "assumed_knowledge": "ONE assumes the audience knows basic SQL (SELECT, WHERE) but little about database internals or performance. TWO assumes familiarity with SQL, some experience with query performance issues, and readiness for deeper technical explanations (e.g., understanding of query plans, disk layout).",
+      "code_depth": "ONE uses simple code examples and focuses on the conceptual impact of running a query without an index. TWO introduces EXPLAIN ANALYZE, interprets query plans, and discusses physical storage, expecting the audience to follow more advanced diagnostics.",
+      "pacing": "ONE spends more time building intuition and uses analogies to ensure everyone is on board before moving forward. TWO moves more quickly to technical details, spends less time on basic concepts, and transitions faster to advanced topics like query plans and physical storage."
+    }
+  },
+  "tier3_golden": {
+    "available": true,
+    "golden_topic": "Queuing Services in AWS",
+    "golden_rating": 5.0,
+    "generated_mistaken_for_human": true,
+    "verdict": "A"
+  },
+  "pipeline_quality_report": {
+    "checks": [
+      {
+        "name": "coverage",
+        "passed": true,
+        "detail": "all 4 agenda items covered"
+      },
+      {
+        "name": "structure",
+        "passed": true,
+        "detail": "kinds=[<SegmentKind.OPENING: 'opening'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.AGENDA_ITEM: 'agenda_item'>, <SegmentKind.CLOSING: 'closing'>]"
+      },
+      {
+        "name": "timing",
+        "passed": true,
+        "detail": "90 min vs brief 90 (\u00b19)"
+      },
+      {
+        "name": "code_ratio",
+        "passed": true,
+        "detail": "37% code vs brief 40% (\u00b110pp)"
+      },
+      {
+        "name": "checkpoints",
+        "passed": true,
+        "detail": "4 checkpoints, need >= 4"
+      },
+      {
+        "name": "transitions",
+        "passed": true,
+        "detail": "all present"
+      },
+      {
+        "name": "no_reteaching",
+        "passed": true,
+        "detail": "clean"
+      }
+    ],
+    "code_blocks_changed": 0,
+    "defects_found": 4,
+    "actions": [
+      {
+        "segment_position": 2,
+        "defect": "The reference to diagrams is a missed opportunity for beginner comprehension. Beginners may benefit from a simple, in-class diagram or visual, rather than being referred to documentation after class.",
+        "action": "annotated",
+        "detail": ""
+      },
+      {
+        "segment_position": 3,
+        "defect": "The explanation of query plan output is brief and may be too advanced for beginners, especially the mention of 'Nested Loop', 'Hash Join', and cost estimates without context or examples.",
+        "action": "annotated",
+        "detail": ""
+      },
+      {
+        "segment_position": 4,
+        "defect": "The script mentions 'DBAs audit schemas for unused indexes' but does not explain how one might identify unused indexes, which could leave advanced learners wanting more actionable detail.",
+        "action": "annotated",
+        "detail": ""
+      },
+      {
+        "segment_position": 5,
+        "defect": "The closing references advanced index types and concepts (GIN, GiST, composite keys, partial indexes) without any context or definition, which may be confusing for beginners.",
+        "action": "annotated",
+        "detail": ""
+      }
+    ],
+    "verdict": "needs_attention"
+  },
+  "gate": {
+    "ready_for_instructor": false,
+    "rule": "tier1 pass AND judge reliable AND mean >= 4.0 AND min dimension >= 3.0"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "topic": "Indexing in PostgreSQL",
+  "agenda": [
+    "Why queries get slow",
+    "B-tree indexes and how they work",
+    "Reading query plans with EXPLAIN ANALYZE",
+    "When indexes hurt: write costs and unused indexes"
+  ],
+  "audience_split": {"beginner": 20, "advanced": 80},
+  "duration_minutes": 90,
+  "content_code_ratio": {"content": 60, "code": 40},
+  "topics_covered": ["Basic SELECT and WHERE queries", "JOINs"]
+}
